@@ -9,7 +9,6 @@ import Footer from '../components/Footer'
 import Services from '@/components/Services'
 import SmoothScroll from '@/components/fx/SmoothScroll'
 import Preloader from '@/components/fx/Preloader'
-import Cursor from '@/components/fx/Cursor'
 import { getPublicProjects } from '@/lib/projects'
 
 // Re-fetch projects from the DB at most once a minute (ISR).
@@ -22,7 +21,6 @@ export default async function Home() {
     <main className="min-h-screen bg-ink text-paper antialiased">
       <Preloader />
       <SmoothScroll />
-      <Cursor />
       <Navbar />
       <Hero />
       <About />

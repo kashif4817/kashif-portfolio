@@ -214,23 +214,6 @@ body {
   transform: translateY(min(0px, calc(100cqh - 100%)));
 }
 
-/* Custom cursor (desktop only) */
-.km-cursor-dot,
-.km-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 90;
-  border-radius: 9999px;
-  mix-blend-mode: difference;
-}
-.km-cursor-dot { width: 6px; height: 6px; background: #f2f2ee; }
-.km-cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(242, 242, 238, 0.55); }
-@media (hover: none), (pointer: coarse) {
-  .km-cursor-dot, .km-cursor-ring { display: none; }
-}
-
 /* Nav link underline sweep */
 .nav-link { position: relative; }
 .nav-link::after {

@@ -73,7 +73,6 @@ function ProjectCard({ project, index }) {
     <article
       onClick={goToDetail}
       className={`group ${hasDetail ? 'cursor-pointer' : ''}`}
-      data-cursor="hover"
     >
       {/* Image — 16:9 frame matches the usual uploads exactly; taller
           screenshots pan top→bottom on hover (see .shot-frame in globals) */}
