@@ -2,7 +2,8 @@
 -- Portfolio: seed projects
 -- Run AFTER schema.sql.
 -- Safe to re-run — skipped if the projects table already has rows.
--- Images are sourced from Unsplash (high-quality, relevant photos).
+-- Images live in public/projects/<project>/ and are served from the site.
+-- github is null where the repo is private, so no GitHub button is shown.
 -- ─────────────────────────────────────────────────────────────
 
 do $$
@@ -13,96 +14,69 @@ begin
       (title, badge, description, tech, link, github, images, category, featured, sort_order)
     values
 
-      -- ── Full Stack ────────────────────────────────────────────
-
       (
-        'Ecommerce Web App',
-        'Full Stack',
-        'Full stack ecommerce app with complete auth system (JWT, OTP, bcrypt), REST APIs, rate limiting, Axios interceptors, and protected routes.',
-        ARRAY['Next.js', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'JWT'],
-        'https://farhan-ecommrace.vercel.app/',
-        'https://github.com/kashif4817/Farhan-Ecommrace',
+        'NexTalk',
+        'Real-time',
+        'Real-time team chat with channels, direct messages, voice notes and file sharing, plus anonymous temporary chats that self-destruct. React front end with its own Node.js, Express and Socket.IO back end.',
+        ARRAY['React', 'Node.js', 'Express', 'Socket.IO', 'PostgreSQL', 'Supabase', 'Cloudinary', 'TanStack Query', 'Tailwind CSS'],
+        'https://nextalk.codeflyx.online/',
+        'https://github.com/kashif4817/nextalk-frontend',
         ARRAY[
-          'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?auto=format&fit=crop&w=800&q=80'
+          '/projects/nextalk/1-home.webp',
+          '/projects/nextalk/2-chat.webp',
+          '/projects/nextalk/3-temp-chat.webp',
+          '/projects/nextalk/4-features.webp',
+          '/projects/nextalk/5-sign-in.webp'
         ],
         'fullstack', true, 1
       ),
 
       (
-        'Ecommerce Admin Panel',
-        'Full Stack',
-        'Admin dashboard for the ecommerce platform with role-based access control, product and order management, and protected admin routes.',
-        ARRAY['Next.js', 'React', 'Node.js', 'PostgreSQL', 'JWT'],
-        'https://farhan-admin-pannel.vercel.app/',
-        'https://github.com/kashif4817/farhan-admin-pannel',
+        'Cove',
+        'WebRTC',
+        'Video meetings in the browser: create a room, share the link and talk, with nothing to install. Peer-to-peer HD video over WebRTC, screen sharing, host controls, and local or cloud recording with shareable links.',
+        ARRAY['Next.js', 'WebRTC', 'Supabase Realtime', 'Cloudflare R2', 'Tailwind CSS'],
+        'https://cove.codeflyx.online/',
+        null,
         ARRAY[
-          'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80'
+          '/projects/cove/1-home.webp',
+          '/projects/cove/2-features.webp',
+          '/projects/cove/3-how-it-works.webp',
+          '/projects/cove/4-sign-in.webp'
         ],
         'fullstack', true, 2
       ),
 
       (
-        'BizPOS',
-        'SaaS — Internship',
-        'SaaS-based Point of Sale system built during internship at Airoxlab using Next.js. Designed for real business environments with inventory and billing management.',
-        ARRAY['Next.js', 'React', 'JavaScript'],
-        'https://github.com/kashif4817',
+        'SoloSafe',
+        'Security',
+        'Personal vault for passwords, cards, ID documents, notes, photos and files. Everything is encrypted in the browser with AES-256-GCM before it is stored, with Google sign-in and a session-locked vault.',
+        ARRAY['Next.js', 'Supabase', 'PostgreSQL', 'Web Crypto API', 'Backblaze B2', 'Tailwind CSS'],
+        'https://solosafe.codeflyx.online/',
         null,
         ARRAY[
-          'https://images.unsplash.com/photo-1556742031-c6961e8560b0?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=800&q=80'
+          '/projects/solosafe/1-home.webp',
+          '/projects/solosafe/2-vault.webp',
+          '/projects/solosafe/3-security.webp',
+          '/projects/solosafe/4-sign-in.webp'
         ],
         'fullstack', true, 3
       ),
 
-      -- ── Frontend ──────────────────────────────────────────────
-
       (
-        'Pixel Nest',
-        'Frontend',
-        'A project showcase platform with modern UI, clean card layouts, and fully responsive design built with HTML, Tailwind CSS and JavaScript.',
-        ARRAY['HTML', 'Tailwind CSS', 'JavaScript'],
-        'https://pixel-next.netlify.app/',
-        'https://github.com/Rashid4817/CodeVault---Project-Showcase',
+        'QR Studio',
+        'PWA',
+        'Free QR code generator and scanner: 9 content types, custom colours, shapes, logos and 26 frames, exported as PNG, SVG, JPG or PDF. An installable PWA that works offline, with scanning done on the device.',
+        ARRAY['Next.js', 'Tailwind CSS', 'Supabase', 'PWA'],
+        'https://qr.codeflyx.online/',
+        null,
         ARRAY[
-          'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'
+          '/projects/qr/1-home.webp',
+          '/projects/qr/2-generator.webp',
+          '/projects/qr/3-design.webp',
+          '/projects/qr/4-features.webp'
         ],
-        'frontend', true, 4
-      ),
-
-      (
-        'PowerFit Gym',
-        'Frontend',
-        'Fitness and gym landing page with bold design, workout plans, membership sections, and responsive layout built with HTML, Tailwind CSS and JavaScript.',
-        ARRAY['HTML', 'Tailwind CSS', 'JavaScript'],
-        'https://powerfit-gym-mi.netlify.app/',
-        'https://github.com/Rashid4817/PowerFit-Gym---Transform-Your-Body-Mind',
-        ARRAY[
-          'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80'
-        ],
-        'frontend', true, 5
-      ),
-
-      (
-        'Glamour Haven',
-        'Frontend',
-        'Luxury beauty salon and spa website with elegant visuals, service showcase, and responsive layout built with HTML, Tailwind CSS and JavaScript.',
-        ARRAY['HTML', 'Tailwind CSS', 'JavaScript'],
-        'https://glamour-haven-luxury-beauty-salon-s.netlify.app/',
-        'https://github.com/Rashid4817/Glamour-Haven---Luxury-Beauty-Salon-Spa',
-        ARRAY[
-          'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80'
-        ],
-        'frontend', true, 6
+        'fullstack', true, 4
       );
 
   end if;
