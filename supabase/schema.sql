@@ -12,6 +12,7 @@ create table if not exists public.projects (
   title       text not null,
   badge       text,
   description text,
+  highlights  text[] not null default '{}',
   tech        text[] not null default '{}',
   link        text,
   github      text,
@@ -23,6 +24,10 @@ create table if not exists public.projects (
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+-- Added 2026-12-03: bullet points shown on each project page
+alter table public.projects
+  add column if not exists highlights text[] not null default '{}';
 
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql as $$

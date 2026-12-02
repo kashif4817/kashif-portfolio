@@ -20,6 +20,7 @@ const EMPTY = {
   title: '',
   badge: '',
   description: '',
+  highlights: '',
   tech: '',
   link: '',
   github: '',
@@ -35,6 +36,8 @@ function toFormState(project) {
     ...EMPTY,
     ...project,
     tech: Array.isArray(project.tech) ? project.tech.join(', ') : project.tech || '',
+    // One highlight per line in the textarea; the API splits it back into an array
+    highlights: Array.isArray(project.highlights) ? project.highlights.join('\n') : project.highlights || '',
     images: Array.isArray(project.images) && project.images.length
       ? project.images
       : project.image
@@ -148,6 +151,20 @@ export function ProjectForm({ project, onSaved, onCancel }) {
               rows={3}
               placeholder="Short summary of what you built and the key features."
             />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="highlights">Highlights</Label>
+            <Textarea
+              id="highlights"
+              value={form.highlights}
+              onChange={set('highlights')}
+              rows={4}
+              placeholder={'Signaling runs over Supabase Realtime, so no custom WebSocket server is needed.\nRecords the whole meeting in the browser by mixing every stream into one file.'}
+            />
+            <p className="text-xs text-muted-foreground">
+              One per line. Shown as bullet points on the project page — the hard problems and how you solved them.
+            </p>
           </div>
 
           <div className="space-y-1.5">

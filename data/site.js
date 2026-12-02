@@ -7,17 +7,24 @@
 export const siteConfig = {
   name: 'Kashif Mehmood',
   role: 'Full Stack Developer',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://kashifmehmood.vercel.app',
+  // Core stack shown next to the role in the hero
+  stack: ['React', 'Next.js', 'Node.js'],
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://kashif.codeflyx.online',
 
   description:
-    'Full Stack Web Developer specializing in the MERN stack and Next.js. Building real-world web apps and SaaS products. Open to junior roles & internships.',
+    'Full stack developer building real-time web apps with React, Next.js, Node.js and PostgreSQL. Four live products. Open to junior roles and freelance work.',
 
   keywords: [
     'Kashif Mehmood',
     'Full Stack Developer',
-    'MERN Stack',
-    'Next.js Developer',
+    'Full Stack Developer Pakistan',
     'React Developer',
+    'Next.js Developer',
+    'Node.js Developer',
+    'Real-time Web Apps',
+    'WebRTC',
+    'Supabase',
+    'PostgreSQL',
     'Web Developer Pakistan',
   ],
 
@@ -43,16 +50,16 @@ export const siteConfig = {
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const stats = [
   { value: '1+', label: 'Yr Experience' },
-  { value: '6+', label: 'Projects Built' },
-  { value: 'SaaS', label: 'Products Shipped' },
-  { value: 'A+', label: 'Academic Grade' },
+  { value: '4', label: 'Live Products' },
+  { value: '10+', label: 'Apps Built' },
+  { value: '3 mo', label: 'Intern → Full-time' },
 ]

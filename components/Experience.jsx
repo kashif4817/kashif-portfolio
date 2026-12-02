@@ -7,23 +7,22 @@ const experiences = [
     title: 'Junior Web Developer',
     company: 'Airoxlab',
     type: 'On-site · Full-time',
-    duration: 'Nov 2025 — Present',
+    duration: 'Oct 2025 – Present',
     points: [
-      'Promoted to full-time role after internship, taking ownership of key frontend modules',
-      'Developed and maintained scalable web applications for business clients using Next.js and React',
-      'Collaborated closely with backend and design teams to deliver production-ready features on schedule',
+      'Ship features end to end for BizPOS, a POS/ERP platform used daily by 20+ businesses, covering front end, back end, database and deployment',
+      'Built core business modules: role-based access control, payroll, finance, ledgers and stock/inventory',
+      'Integrated WhatsApp messaging and a marketing campaign system, so clients reach their customers straight from the platform',
     ],
-    tags: ['Next.js', 'React', 'Node.js', 'REST APIs', 'Tailwind CSS'],
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Railway', 'RBAC'],
   },
   {
     title: 'Junior Web Developer Intern',
     company: 'Airoxlab',
     type: 'On-site · Internship',
-    duration: 'Aug 2025 — Oct 2025',
+    duration: 'Jul 2025 – Sep 2025',
     points: [
-      'Built SaaS products BizPOS and ERP System using Next.js for real business clients',
-      'Worked in a professional on-site environment, meeting deadlines and collaborating with a team',
-      'Gained hands-on experience with React-based architecture and component-driven development',
+      'Built BizPOS (a SaaS point-of-sale system with inventory and billing) and an ERP system with Next.js for business clients',
+      'Promoted to Junior Web Developer within three months',
     ],
     tags: ['Next.js', 'React', 'JavaScript', 'SaaS', 'REST APIs'],
   },
@@ -33,7 +32,7 @@ export default function Experience() {
   return (
     <section id="experience" className="border-t border-line bg-ink py-24 md:py-36">
       <div className="mx-auto max-w-[92rem] px-5 sm:px-10">
-        <SectionHeading index="05" label="Work History" title="Experience" />
+        <SectionHeading index="03" label="Work History" title="Experience" />
 
         <div className="mt-16">
           {experiences.map((exp) => (

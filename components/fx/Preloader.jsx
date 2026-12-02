@@ -82,7 +82,7 @@ export default function Preloader() {
 
       <div className="flex items-end justify-between gap-6">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-dim max-w-[14rem] leading-relaxed">
-          Full stack developer — Pakistan
+          Full-stack developer · Pakistan
         </p>
         <span ref={countRef} className="font-display font-bold text-[clamp(4rem,16vw,10rem)] leading-none tabular-nums">
           000

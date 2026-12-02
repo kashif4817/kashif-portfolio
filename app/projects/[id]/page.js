@@ -23,7 +23,8 @@ export default async function ProjectDetailPage({ params }) {
 
   return (
     <main className="min-h-dvh bg-ink text-paper antialiased">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
+      {/* Same container as the home page sections, so edges line up */}
+      <div className="mx-auto max-w-[92rem] px-5 py-10 sm:px-10">
 
         {/* Back */}
         <Link
@@ -48,9 +49,6 @@ export default async function ProjectDetailPage({ params }) {
                 Live
               </span>
             )}
-            <span className="rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-dim">
-              {project.category === 'frontend' ? 'Frontend' : 'Full Stack'}
-            </span>
           </div>
           <h1 className="font-display text-3xl font-bold uppercase leading-tight tracking-tight text-paper sm:text-5xl">
             {project.title}
@@ -73,6 +71,21 @@ export default async function ProjectDetailPage({ params }) {
               <div className="flex aspect-video items-center justify-center rounded-md border border-line bg-ink-2 font-mono text-xs uppercase tracking-[0.2em] text-dim">
                 No preview available
               </div>
+            )}
+
+            {/* Highlights: the engineering story, same bullet style as Experience */}
+            {project.highlights?.length > 0 && (
+              <section className="mt-12 border-t border-line pt-8">
+                <h2 className="mb-6 font-mono text-[10px] uppercase tracking-[0.3em] text-dim">Highlights</h2>
+                <ul className="space-y-4">
+                  {project.highlights.map((point) => (
+                    <li key={point} className="flex items-start gap-3 text-base leading-relaxed text-paper/85">
+                      <span className="mt-0.5 shrink-0 text-acid" aria-hidden="true">—</span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
           </div>
 

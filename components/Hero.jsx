@@ -72,11 +72,11 @@ export default function Hero() {
         <div className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
           <div className="hero-el max-w-md">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-acid">
-              Full Stack Developer — MERN · Next.js
+              {siteConfig.role} | {siteConfig.stack.join(' · ')}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-dim sm:text-base">
-              Building real-world web apps and SaaS products from {siteConfig.locationShort}. Every line
-              intentional, every concept understood.
+              I build real-time web apps, from chat and video calls to encrypted storage, and ship them live.
+              Based in {siteConfig.locationShort}.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function Hero() {
       <div className="hero-el relative z-10 border-t border-line">
         <div className="mx-auto flex w-full max-w-[92rem] items-center justify-between px-5 py-5 font-mono text-[10px] uppercase tracking-[0.25em] text-dim sm:px-10 sm:text-[11px]">
           <span>{siteConfig.location}</span>
-          <span className="hidden sm:block">MERN · Next.js · SaaS</span>
+          <span className="hidden sm:block">Real-time web apps</span>
           <span className="flex items-center gap-2">
             Scroll <span className="inline-block animate-bounce">↓</span>
           </span>

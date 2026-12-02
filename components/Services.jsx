@@ -5,34 +5,19 @@ import Magnetic from './fx/Magnetic'
 
 const services = [
   {
-    title: 'Full-Stack Web Apps',
-    desc: 'End-to-end MERN stack applications — from database schema to polished UI — built clean and ready to scale.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express'],
+    title: 'Full-stack web apps',
+    desc: 'Next.js/React front ends with Node.js or Supabase back ends, from database schema to a deployed product.',
+    tags: ['Next.js', 'React', 'Node.js', 'PostgreSQL'],
   },
   {
-    title: 'Next.js Development',
-    desc: 'Fast, SEO-friendly web apps with server-side rendering, file-based routing, and optimized performance.',
-    tags: ['Next.js', 'SSR', 'SEO', 'Tailwind CSS'],
+    title: 'Real-time features',
+    desc: 'Live chat, video calls, presence and notifications with Socket.IO, WebRTC and Supabase Realtime.',
+    tags: ['Socket.IO', 'WebRTC', 'Supabase Realtime'],
   },
   {
-    title: 'REST API Development',
-    desc: 'Secure, well-structured REST APIs with proper authentication, validation, and clean endpoint design.',
-    tags: ['Express.js', 'JWT Auth', 'REST', 'Postman'],
-  },
-  {
-    title: 'SaaS Product Development',
-    desc: 'Built real SaaS products like BizPOS and ERP systems. I understand what it takes to ship a product for real users.',
-    tags: ['SaaS', 'Dashboard', 'Multi-user', 'Auth'],
-  },
-  {
-    title: 'Landing Pages & Portfolios',
-    desc: 'Responsive, animated landing pages and portfolio sites that look sharp on every screen size.',
-    tags: ['React', 'Tailwind CSS', 'Animations', 'Responsive'],
-  },
-  {
-    title: 'Bug Fixing & Code Review',
-    desc: 'Stuck on a bug or need a second pair of eyes on your codebase? I dig in, find the root cause, and fix it properly.',
-    tags: ['Debugging', 'Refactoring', 'Code Review', 'Optimization'],
+    title: 'APIs & back ends',
+    desc: 'Secure REST APIs with authentication, validation and PostgreSQL.',
+    tags: ['Node.js', 'Express', 'REST', 'PostgreSQL'],
   },
 ]
 
@@ -40,7 +25,7 @@ export default function Services() {
   return (
     <section id="services" className="border-t border-line bg-ink py-24 md:py-36">
       <div className="mx-auto max-w-[92rem] px-5 sm:px-10">
-        <SectionHeading index="03" label="Services" title="What I can do for you" />
+        <SectionHeading index="05" label="Services" title="What I can do for you" />
 
         <div className="mt-16">
           {services.map((s, i) => (

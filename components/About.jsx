@@ -4,7 +4,7 @@ import SectionHeading from './fx/SectionHeading'
 import { Reveal, Lines } from './fx/Reveal'
 import Magnetic from './fx/Magnetic'
 
-const tags = ['MERN Stack', 'Next.js', 'REST APIs', 'JWT Auth', 'Supabase']
+const tags = ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Supabase', 'Socket.IO', 'WebRTC']
 
 export default function About() {
   return (
@@ -19,9 +19,10 @@ export default function About() {
               as="p"
               className="font-display text-[clamp(1.5rem,3.2vw,2.6rem)] font-medium leading-[1.25] text-paper"
             >
-              I specialize in the MERN stack and build full-stack web apps from scratch — every line
-              intentional, every concept understood. Currently open to junior roles, internships and
-              freelance work.
+              I build full-stack web apps from database to UI with React, Next.js, Node.js and
+              PostgreSQL. By day I&apos;m a junior web developer at Airoxlab; on my own I&apos;ve shipped
+              four live products: a real-time chat, a WebRTC video meeting app, an encrypted vault and
+              a QR code PWA. Open to junior roles and freelance work.
             </Lines>
 
             <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-2.5">

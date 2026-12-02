@@ -1,52 +1,25 @@
 'use client'
-import { useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import SectionHeading from './fx/SectionHeading'
 import { Reveal } from './fx/Reveal'
 
-const FILTERS = [
-  { value: 'all', label: 'All' },
-  { value: 'fullstack', label: 'Full Stack' },
-  { value: 'frontend', label: 'Frontend' },
-]
-
 export default function Projects({ projects: incoming }) {
-  const [filter, setFilter] = useState('all')
-
   const projects = (Array.isArray(incoming) ? incoming : []).filter((p) => p.featured !== false)
-  const visible = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
 
   return (
     <section id="projects" className="border-t border-line bg-ink py-24 md:py-36">
       <div className="mx-auto max-w-[92rem] px-5 sm:px-10">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading index="04" label="Selected Work" title="Projects" className="flex-1" />
-          <Reveal delay={0.15} className="flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
-              <button
-                key={f.value}
-                onClick={() => setFilter(f.value)}
-                className={`rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.15em] transition-colors ${
-                  filter === f.value
-                    ? 'border-acid bg-acid text-ink'
-                    : 'border-line text-dim hover:border-paper hover:text-paper'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </Reveal>
-        </div>
+        <SectionHeading index="02" label="Selected Work" title="Projects" />
 
-        {visible.length === 0 && (
+        {projects.length === 0 && (
           <p className="mt-20 text-center font-mono text-xs uppercase tracking-[0.25em] text-dim">
-            {projects.length === 0 ? 'No projects yet — add some from the admin panel.' : 'Nothing in this category yet.'}
+            No projects yet — add some from the admin panel.
           </p>
         )}
 
         <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
-          {visible.map((project, i) => (
+          {projects.map((project, i) => (
             <Reveal key={project.id ?? project.title} className={i % 2 === 1 ? 'md:mt-24' : ''}>
               <ProjectCard project={project} index={i} />
             </Reveal>
@@ -117,14 +90,11 @@ function ProjectCard({ project, index }) {
       </div>
 
       {/* Meta */}
-      <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-line pt-4">
+      <div className="mt-5 border-t border-line pt-4">
         <h3 className="flex items-baseline gap-3 font-display text-xl font-bold uppercase leading-tight text-paper transition-colors group-hover:text-acid sm:text-2xl">
           <span className="font-mono text-xs font-normal text-dim">0{index + 1}</span>
           {project.title}
         </h3>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-          {project.category === 'frontend' ? 'Frontend' : 'Full Stack'}
-        </span>
       </div>
 
       {project.description && (

@@ -24,10 +24,10 @@ export default async function Home() {
       <Navbar />
       <Hero />
       <About />
-      <Skills />
-      <Services />
       <Projects projects={projects} />
       <Experience />
+      <Skills />
+      <Services />
       <Contact />
       <Footer />
     </main>

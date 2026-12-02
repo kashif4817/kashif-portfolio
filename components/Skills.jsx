@@ -1,25 +1,29 @@
 'use client'
 import {
-  SiJavascript, SiReact, SiNextdotjs, SiNodedotjs, SiExpress, SiMongodb,
-  SiTailwindcss, SiGithub, SiJsonwebtokens, SiSupabase, SiPostman,
+  SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiNodedotjs, SiExpress,
+  SiPostgresql, SiSupabase, SiSocketdotio, SiWebrtc, SiTailwindcss, SiMongodb, SiGithub,
 } from 'react-icons/si'
-import { TbApi } from 'react-icons/tb'
+import { TbApi, TbBrandReactNative } from 'react-icons/tb'
 import SectionHeading from './fx/SectionHeading'
 import Marquee from './fx/Marquee'
 
+// Brands whose official colour is black/near-black use the light neutrals so they stay visible.
 const skills = [
-  { name: 'JavaScript', level: 'Intermediate', icon: <SiJavascript />, color: '#F7DF1E' },
-  { name: 'React', level: 'Intermediate', icon: <SiReact />, color: '#61DAFB' },
-  { name: 'Next.js', level: 'Intermediate', icon: <SiNextdotjs />, color: '#e8e8e4' },
-  { name: 'Node.js', level: 'Advanced', icon: <SiNodedotjs />, color: '#339933' },
-  { name: 'Express', level: 'Advanced', icon: <SiExpress />, color: '#b5b5af' },
-  { name: 'MongoDB', level: 'Intermediate', icon: <SiMongodb />, color: '#47A248' },
-  { name: 'Tailwind', level: 'Advanced', icon: <SiTailwindcss />, color: '#38BDF8' },
-  { name: 'Git & GitHub', level: 'Intermediate', icon: <SiGithub />, color: '#e8e8e4' },
-  { name: 'REST APIs', level: 'Advanced', icon: <TbApi />, color: '#3B82F6' },
-  { name: 'JWT Auth', level: 'Intermediate', icon: <SiJsonwebtokens />, color: '#8B5CF6' },
-  { name: 'Supabase', level: 'Intermediate', icon: <SiSupabase />, color: '#3ECF8E' },
-  { name: 'Postman', level: 'Intermediate', icon: <SiPostman />, color: '#FF6C37' },
+  { name: 'JavaScript', icon: <SiJavascript />, color: '#F7DF1E' },
+  { name: 'TypeScript', icon: <SiTypescript />, color: '#3178C6' },
+  { name: 'React', icon: <SiReact />, color: '#61DAFB' },
+  { name: 'Next.js', icon: <SiNextdotjs />, color: '#e8e8e4' },
+  { name: 'Node.js', icon: <SiNodedotjs />, color: '#339933' },
+  { name: 'Express', icon: <SiExpress />, color: '#b5b5af' },
+  { name: 'PostgreSQL', icon: <SiPostgresql />, color: '#4169E1' },
+  { name: 'Supabase', icon: <SiSupabase />, color: '#3ECF8E' },
+  { name: 'Socket.IO', icon: <SiSocketdotio />, color: '#e8e8e4' },
+  { name: 'WebRTC', icon: <SiWebrtc />, color: '#b5b5af' },
+  { name: 'Tailwind CSS', icon: <SiTailwindcss />, color: '#38BDF8' },
+  { name: 'REST APIs', icon: <TbApi />, color: '#3B82F6' },
+  { name: 'React Native', icon: <TbBrandReactNative />, color: '#61DAFB' },
+  { name: 'MongoDB', icon: <SiMongodb />, color: '#47A248' },
+  { name: 'Git & GitHub', icon: <SiGithub />, color: '#e8e8e4' },
 ]
 
 function SkillItem({ skill }) {
@@ -31,22 +35,20 @@ function SkillItem({ skill }) {
       <span className="font-display text-4xl font-bold uppercase leading-none text-paper/90 md:text-6xl">
         {skill.name}
       </span>
-      <sup className="-translate-y-3 font-mono text-[10px] uppercase tracking-[0.2em] text-dim md:-translate-y-5">
-        {skill.level}
-      </sup>
       <span className="pl-6 text-lg text-acid md:pl-10" aria-hidden="true">✦</span>
     </span>
   )
 }
 
 export default function Skills() {
-  const rowOne = skills.slice(0, 6)
-  const rowTwo = skills.slice(6)
+  const half = Math.ceil(skills.length / 2)
+  const rowOne = skills.slice(0, half)
+  const rowTwo = skills.slice(half)
 
   return (
     <section id="skills" className="border-t border-line bg-ink py-24 md:py-36">
       <div className="mx-auto max-w-[92rem] px-5 sm:px-10">
-        <SectionHeading index="02" label="Skills" title="What I work with" />
+        <SectionHeading index="04" label="Skills" title="What I work with" />
       </div>
 
       <div className="mt-16 border-y border-line py-8 md:py-10">

@@ -40,8 +40,8 @@ export default function Footer() {
               KM<span className="text-acid">©</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-dim">
-              Full Stack Web Developer based in {siteConfig.locationShort}. Building real-world apps
-              with the MERN stack.
+              Full stack developer based in {siteConfig.locationShort}, building real-time web apps
+              with React, Next.js and Node.js.
             </p>
             <p className="mt-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-acid">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-acid" />
@@ -96,7 +96,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-line py-6 font-mono text-[10px] uppercase tracking-[0.2em] text-dim sm:flex-row sm:text-[11px]">
           <p>© {currentYear} {siteConfig.name}</p>
-          <p suppressHydrationWarning>{siteConfig.locationShort} {time && `— ${time} PKT`}</p>
+          <p suppressHydrationWarning>{siteConfig.locationShort} {time && `· ${time} PKT`}</p>
           <a href="#home" className="nav-link transition-colors hover:text-paper">
             Back to top ↑
           </a>
